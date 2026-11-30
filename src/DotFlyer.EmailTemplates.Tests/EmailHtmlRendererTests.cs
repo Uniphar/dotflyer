@@ -110,16 +110,14 @@
         }
 
         [TestMethod]
-        [DataRow("jane.doe@example.com", "https://mysignins.microsoft.com/security-info?login_hint=jane.doe%40example.com")]
-        [DataRow("jane+qa&security@example.com", "https://mysignins.microsoft.com/security-info?login_hint=jane%2Bqa%26security%40example.com")]
-        public async Task RenderAsync_NewEmployeeOnboarding_ShouldRenderTemplateSuccessfully(string userPrincipalName, string expectedSignInUrl)
+        public async Task RenderAsync_NewEmployeeOnboarding_ShouldRenderTemplateSuccessfully()
         {
             var renderer = _provider.GetRequiredService<EmailHtmlRenderer>();
 
             var model = new NewEmployeeOnboardingModel
             {
                 FirstName = "Jane",
-                UserPrincipalName = userPrincipalName,
+                UserPrincipalName = "jane+qa&security@example.com",
                 PwPushUrl = "https://pwpush.local/p/onboard1",
                 PwPushExpiresAfterViews = 5,
                 PwPushExpiresInHours = 3,
@@ -143,7 +141,11 @@
             StringAssert.Contains(html, model.PwPushUrl);
             StringAssert.Contains(html, "Temporary passcode delivery link:");
             StringAssert.Contains(html, $"Link valid for {model.PwPushExpiresInHours} hours or {model.PwPushExpiresAfterViews} views (whichever comes first).");
-            StringAssert.Contains(html, $"href=\"{expectedSignInUrl}\"");
+            StringAssert.Contains(html, "href=\"https://support.microsoft.com/en-us/authenticator/download-microsoft-authenticator\"");
+            StringAssert.Contains(html, "Temporary Access Pass");
+            StringAssert.Contains(html, "Create your passkey");
+            StringAssert.Contains(html, "Sign in with your passkey");
+            Assert.IsFalse(html.Contains("mysignins.microsoft.com"), "Passkey setup happens in Authenticator, not on the Security info page");
 
             await WriteHtmlToFile("NewEmployeeOnboarding.html", html);
         }
