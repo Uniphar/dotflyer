@@ -6,14 +6,14 @@
     [Parameter]
     public required NewEmployeeOnboardingModel Model { get; set; }
 
-    private string SignInUrl => $"https://mysignins.microsoft.com/security-info?login_hint={Uri.EscapeDataString(Model.UserPrincipalName)}";
+    private const string AuthenticatorDownloadUrl = "https://support.microsoft.com/en-us/authenticator/download-microsoft-authenticator";
 }
 
 <BaseEmailLayout Environment="@Model.Environment">
     <div class="subject">Your Microsoft 365 Work Account Is Ready</div>
 
     <p>Hi @Model.FirstName,</p>
-    <p>Welcome to Uniphar. Your Microsoft 365 work account has been set up. Use the details below to sign in for the first time.</p>
+    <p>Welcome to Uniphar. Your Microsoft 365 work account has been set up. Before you can sign in to company services such as Microsoft Teams, use your temporary passcode to create a passkey in the Microsoft Authenticator app on your phone. You will then use the passkey to sign in.</p>
 
     <div class="info-card">
         <p class="info-card-title">Your Sign-in Details</p>
@@ -33,15 +33,18 @@
             </div>
         }
 
-        <div class="mt-4">
-            <p>
-                <strong>Microsoft 365 sign-in:</strong>
-                <a href="@SignInUrl">@SignInUrl</a><br />
-                <span class="email-muted">
-                    Open the sign-in link above. Enter your Microsoft 365 username if prompted, then use your temporary passcode (Temporary Access Pass) to sign in and follow the on-screen prompts to register your sign-in methods.
-                </span>
-            </p>
-        </div>
+    </div>
+
+    <div class="mt-4">
+        <p><strong>Create your passkey</strong></p>
+        <p>You need a phone running iOS 17 or later, or Android 14 or later. Complete these steps in one go, as your passcode is only valid for a limited time.</p>
+        <ol>
+            <li>On your phone, <a href="@AuthenticatorDownloadUrl">download Microsoft Authenticator</a>, then open it and go through the privacy screens.</li>
+            <li>Tap <strong>Add work or school account</strong>. If you already use Authenticator, tap <strong>Add account</strong> or <strong>+</strong>, then <strong>Work or school account</strong> and <strong>Sign in</strong>.</li>
+            <li>Enter your Microsoft 365 username. When prompted, enter your temporary passcode (Temporary Access Pass).</li>
+            <li>Follow the prompts to create your passkey. If asked, set up a screen lock and turn on Authenticator as a passkey provider in your phone's settings, then return to Authenticator and tap <strong>Done</strong>.</li>
+            <li>Tap your account in Authenticator and check that <strong>Passkey</strong> is listed. If it isn't, tap <strong>Create a passkey</strong>.</li>
+        </ol>
     </div>
 
     <div class="mt-4">

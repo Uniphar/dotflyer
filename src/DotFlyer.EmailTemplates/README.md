@@ -29,7 +29,7 @@ The DotFlyer API will render the specified template with the provided model and 
 ## Available Templates
 
 - `EmailTemplateIds.ManualSecretRotation` - Manual secret rotation template
-- `EmailTemplateIds.NewEmployeeOnboarding` - New employee onboarding email with Microsoft 365 sign-in details and password delivery link
+- `EmailTemplateIds.NewEmployeeOnboarding` - New employee onboarding email with temporary passcode delivery link and Microsoft Authenticator passkey setup steps
 
 Templates are stored as Razor components in the `Components/` folder.
 
