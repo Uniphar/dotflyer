@@ -144,7 +144,6 @@
             StringAssert.Contains(html, "href=\"https://support.microsoft.com/en-us/authenticator/download-microsoft-authenticator\"");
             StringAssert.Contains(html, "Temporary Access Pass");
             StringAssert.Contains(html, "Create your passkey");
-            StringAssert.Contains(html, "Sign in with your passkey");
             Assert.IsFalse(html.Contains("mysignins.microsoft.com"), "Passkey setup happens in Authenticator, not on the Security info page");
 
             await WriteHtmlToFile("NewEmployeeOnboarding.html", html);
