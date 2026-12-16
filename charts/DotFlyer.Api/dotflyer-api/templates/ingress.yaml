@@ -14,7 +14,7 @@ metadata:
   name: {{ .Chart.Name }}-platform
 spec:
   isPrivate: true
-  hostname: {{ .Values.platformHostname }}
+  hostname: platform-{{ .Values.regioncode }}.{{ .Values.platformDomain }}
   serviceName: {{ .Chart.Name }}-srv
   servicePort: 80
   urlPrefix: {{ .Values.appPath }}

@@ -1,2 +1,2 @@
 environment: test
-platformHostname: platform.test.uniphar.ie
+platformDomain: test.uniphar.ie
