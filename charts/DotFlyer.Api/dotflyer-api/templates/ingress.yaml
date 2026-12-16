@@ -7,3 +7,14 @@ spec:
   serviceName: {{ .Chart.Name }}-srv
   servicePort: 80
   urlPrefix: {{ .Values.appPath }}
+---
+apiVersion: ingress.uniphar.ie/v1
+kind: AbstractIngress
+metadata:
+  name: {{ .Chart.Name }}-platform
+spec:
+  isPrivate: true
+  hostname: {{ .Values.platformHostname }}
+  serviceName: {{ .Chart.Name }}-srv
+  servicePort: 80
+  urlPrefix: {{ .Values.appPath }}
