@@ -2,6 +2,7 @@ replicaCount: 1
 revisionHistoryLimit: 2
 port: 8080
 appPath: /dotflyer
+platformDomain: dev.uniphar.ie
 environment: TBD
 AKSClusterSAName: tbd
 AzureKeyVaultName: tbd
