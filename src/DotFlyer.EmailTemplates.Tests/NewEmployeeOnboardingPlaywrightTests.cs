@@ -106,9 +106,8 @@ public class NewEmployeeOnboardingPlaywrightTests : PlaywrightTestBase
         var deliveryLabel = Page.GetByText("Temporary passcode delivery link:", new PageGetByTextOptions { Exact = true });
         await deliveryLabel.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 5000 });
 
-        var signInUrl = $"https://mysignins.microsoft.com/security-info?login_hint={Uri.EscapeDataString(_testModel.UserPrincipalName)}";
-        var signInLink = Page.Locator($"a[href='{signInUrl}']");
-        Assert.IsGreaterThan(0, await signInLink.CountAsync(), "Microsoft 365 sign-in link should exist");
+        var downloadLink = Page.Locator("a[href='https://support.microsoft.com/en-us/authenticator/download-microsoft-authenticator']");
+        Assert.IsGreaterThan(0, await downloadLink.CountAsync(), "Microsoft Authenticator download link should exist");
 
         var bodyText = await GetElementText(".email-body");
         Assert.IsNotNull(bodyText);
