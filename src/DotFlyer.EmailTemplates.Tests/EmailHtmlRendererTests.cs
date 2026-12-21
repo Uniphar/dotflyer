@@ -117,7 +117,7 @@
             var model = new NewEmployeeOnboardingModel
             {
                 FirstName = "Jane",
-                UserPrincipalName = "jane+qa&security@example.com",
+                UserPrincipalName = "jane.doe@example.com",
                 PwPushUrl = "https://pwpush.local/p/onboard1",
                 PwPushExpiresAfterViews = 5,
                 PwPushExpiresInHours = 3,
